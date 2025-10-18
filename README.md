@@ -1,4 +1,8 @@
-# React + Vite
+# QuickGPT-Esakiraj
+
+A React application built with Vite for creating a modern web interface.
+
+## About
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

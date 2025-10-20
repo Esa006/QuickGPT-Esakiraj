@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import {dummyUserData} from "../assets/assets.js";
 import {dummyChats} from "../assets/assets.js";
@@ -9,8 +9,8 @@ export const AppContextProvider = ({children}) => {
 const navigate =useNavigate();
 const[user,setUser]=useState();
 const[chats,setChats]=useState([]);
-const [selectedChat,setSelectedChat]=useState();
- const[theme,setTheme]=useState( localStorage.getItem('theme ')||'light');
+const [selectedChat,setSelectedChat]=useState(null);
+ const[theme,setTheme]=useState( localStorage.getItem('theme') || 'light');
 
     
  const  fetchUser=async()=>{
@@ -27,6 +27,7 @@ useEffect(()=>{
     else{
         document.documentElement.classList.remove('dark');
     }
+    localStorage.setItem('theme',theme);
 },[theme])
 
 useEffect(()=>{
@@ -57,7 +58,9 @@ useEffect(()=>{
         theme,
         setTheme,
         fetchUser,
-        fetchUsercharts
+        fetchUsercharts,
+        navigate
+        
     };
 
     return (
@@ -66,4 +69,4 @@ useEffect(()=>{
         </AppContext.Provider>
     )
 }
-export const useAppContext = () => useAppContext(AppContext);
+export const useAppContext = () => useContext(AppContext);
